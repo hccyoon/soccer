@@ -1,0 +1,52 @@
+version: 0.1.0
+competition: uefa_euro_2028
+format:
+  teams: 24
+  groups: 6
+  teams_per_group: 4
+  advance:
+    top_two_each_group: true
+    best_third_placed: 4
+group_stage:
+  points:
+    win: 3
+    draw: 1
+    loss: 0
+  tie_break_order:
+    - head_to_head_points
+    - head_to_head_goal_difference
+    - head_to_head_goals_scored
+    - goal_difference
+    - goals_scored
+    - wins
+    - disciplinary_points
+    - qualifying_ranking_or_lots
+best_third_place_order:
+  - points
+  - goal_difference
+  - goals_scored
+  - wins
+  - disciplinary_points
+  - qualifying_ranking_or_lots
+knockout:
+  extra_time: true
+  penalties_after_extra_time: true
+round_of_16_mapping:
+  ABCD: ["1B vs 3A", "1C vs 3D", "1E vs 2D", "1F vs 2E"]
+  ABCE: ["1B vs 3A", "1C vs 3E", "1D vs 2E", "1F vs 2D"]
+  ABCF: ["1B vs 3A", "1C vs 3F", "1D vs 2F", "1E vs 2D"]
+  ABDE: ["1A vs 3B", "1C vs 3D", "1E vs 2B", "1F vs 2C"]
+  ABDF: ["1A vs 3B", "1C vs 3F", "1D vs 2F", "1E vs 2C"]
+  ABEF: ["1A vs 3B", "1C vs 3E", "1D vs 2E", "1F vs 2C"]
+  ACDE: ["1B vs 3A", "1C vs 3D", "1E vs 2A", "1F vs 2B"]
+  ACDF: ["1B vs 3A", "1C vs 3F", "1D vs 2F", "1E vs 2A"]
+  ACEF: ["1B vs 3A", "1C vs 3E", "1D vs 2E", "1F vs 2A"]
+  ADEF: ["1A vs 3F", "1B vs 3E", "1C vs 2A", "1D vs 2B"]
+  BCDE: ["1A vs 3D", "1B vs 3E", "1F vs 2D", "1C vs 2A"]
+  BCDF: ["1A vs 3D", "1B vs 3F", "1E vs 2D", "1C vs 2A"]
+  BCEF: ["1A vs 3E", "1B vs 3F", "1D vs 2E", "1C vs 2A"]
+  BDEF: ["1A vs 3F", "1B vs 3E", "1C vs 2B", "1D vs 2A"]
+  CDEF: ["1A vs 3F", "1B vs 3E", "1C vs 2C", "1D vs 2A"]
+placeholders:
+  enabled_pre_playoff: true
+  placeholder_pattern: "playoff_winner_{slot}"
